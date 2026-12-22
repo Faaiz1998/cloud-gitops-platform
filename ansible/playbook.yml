@@ -1,0 +1,19 @@
+- name: Configure web server
+  hosts: web
+  become: true
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Start and enable Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Check that Nginx responds
+      ansible.builtin.uri:
+        url: http://localhost
+        status_code: 200
