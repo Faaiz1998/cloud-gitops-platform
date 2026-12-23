@@ -1,4 +1,4 @@
 image:
   repository: ghcr.io/faaiz1998/cloud-gitops-app
   tag: "e01794af8392a9b6ca5b441494c8f6678fd7dbce"
-replicas: 2
+replicas: 0
